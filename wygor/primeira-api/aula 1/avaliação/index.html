@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avaliação Prática API - Seu Nome</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <h1>Galeria de Imagens Aleatórias</h1>
+    <button id="load-btn">Carregar 5 imagens</button>
+    <div id="image-container"></div>
+
+    <script>
+        const btn = document.getElementById('load-btn');
+        const container = document.getElementById('image-container');
+
+        function carregarImagens() {
+            container.innerHTML = ''; // Limpa imagens antigas
+
+            const ids = new Set();
+            while(ids.size < 5) {
+                ids.add(Math.floor(Math.random() * 1000) + 1);
+            }
+
+            ids.forEach(id => {
+                const img = document.createElement('img');
+                img.src = `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTisikpen4hpR6lSTKcWL41SX0fa4iTcL8fig&s`;
+                img.alt = `https://i0.wp.com/www.paracaturural.com/wp-content/uploads/2018/06/como-cuidar-de-um-mini-coelho-paracatu-rural.jpg?resize=600%2C600&ssl=1`;
+                container.appendChild(img);
+            });
+        }
+
+        btn.addEventListener('click', carregarImagens);
+    </script>
+</body>
+</html>
